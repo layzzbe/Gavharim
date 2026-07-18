@@ -1,1 +1,440 @@
-x
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Taklifnoma 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush-1:#ffe3ea;
+    --blush-2:#ffc9d6;
+    --rose-deep:#a8134a;
+    --rose-mid:#c81d5b;
+    --plum:#3a1220;
+    --ivory:#fff8f5;
+    --gold:#d4af6a;
+    --paper:#fffaf6;
+  }
+  *{box-sizing:border-box;}
+  html,body{ margin:0; padding:0; height:100%; overflow:hidden; }
+  body{
+    font-family:'Nunito', sans-serif;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.55), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,255,255,0.35), transparent 45%),
+      linear-gradient(160deg, var(--blush-1), var(--blush-2) 60%, #ffb8c9 100%);
+    color:var(--plum);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; -webkit-font-smoothing:antialiased;
+  }
+
+  .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .hearts span{
+    position:absolute; bottom:-10%; font-size:18px; opacity:0.35; color:var(--rose-mid);
+    animation:float linear infinite;
+  }
+  @keyframes float{ to{ transform:translateY(-120vh) rotate(20deg); opacity:0; } }
+
+  .sparkle{
+    position:absolute; width:4px; height:4px; border-radius:50%;
+    background:var(--gold); opacity:0; pointer-events:none;
+    animation:twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0; transform:scale(.4); }
+    50%{ opacity:.9; transform:scale(1); }
+  }
+
+  .stage{ position:relative; z-index:1; width:100%; max-width:420px; padding:32px 24px; text-align:center; }
+
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:15px; letter-spacing:.04em; color:var(--rose-deep); margin:0 0 6px; opacity:0.85;
+  }
+
+  .headline{
+    font-family:'Cormorant Garamond', serif; font-weight:600;
+    font-size:clamp(28px, 7vw, 36px); line-height:1.2; margin:0 0 40px; color:var(--plum);
+  }
+
+  .name{
+    font-style:italic; font-weight:600;
+    background:linear-gradient(90deg, var(--rose-deep), var(--gold), var(--rose-deep));
+    background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+    color:transparent; animation:shimmer 3.5s linear infinite;
+  }
+  @keyframes shimmer{ to{ background-position:200% center; } }
+
+  /* --- Envelope intro --- */
+  .intro{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .envelope-wrap{
+    width:220px; height:150px; position:relative; cursor:pointer;
+    perspective:800px;
+  }
+  .envelope-body{
+    position:absolute; inset:0; border-radius:10px;
+    background:linear-gradient(160deg, var(--ivory), #ffeef2);
+    box-shadow:0 18px 36px -14px rgba(58,18,32,0.4);
+    overflow:hidden;
+  }
+  .envelope-body::before{
+    content:''; position:absolute; left:0; right:0; bottom:0; top:38%;
+    background:linear-gradient(160deg, #fff4f6, var(--ivory));
+    clip-path:polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  }
+  .envelope-flap{
+    position:absolute; top:0; left:0; right:0; height:78px;
+    background:linear-gradient(160deg, var(--rose-mid), var(--rose-deep));
+    clip-path:polygon(0 0, 100% 0, 50% 85%);
+    transform-origin:top center;
+    transition:transform .6s cubic-bezier(.4,0,.2,1);
+    z-index:2;
+  }
+  .envelope-seal{
+    position:absolute; top:36px; left:50%; transform:translateX(-50%);
+    width:38px; height:38px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e8b4bc, var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--rose-deep); font-size:16px; box-shadow:0 4px 10px rgba(0,0,0,.25);
+    z-index:3; transition:opacity .3s ease .2s, transform .3s ease .2s;
+  }
+  .envelope-letter{
+    position:absolute; left:12px; right:12px; bottom:8px; top:30%;
+    background:var(--paper); border-radius:6px;
+    box-shadow:0 -2px 6px rgba(0,0,0,.06);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Dancing Script', cursive; color:var(--rose-deep); font-size:22px;
+    transform:translateY(0); transition:transform .6s cubic-bezier(.2,.9,.3,1.2) .15s;
+  }
+  .envelope-wrap.open .envelope-flap{ transform:rotateX(180deg); }
+  .envelope-wrap.open .envelope-seal{ opacity:0; transform:translateX(-50%) scale(.4); }
+  .envelope-wrap.open .envelope-letter{ transform:translateY(-46px); }
+
+  .intro-hint{ font-size:13px; color:#9b6a78; margin:2px 0 0; }
+  .intro-name{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600;
+    font-size:clamp(38px, 11vw, 54px);
+    background:linear-gradient(90deg, var(--rose-deep), var(--gold), var(--rose-deep));
+    background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+    color:transparent; animation:shimmer 4s linear infinite; margin:6px 0 0;
+    opacity:0; transform:translateY(6px); transition:opacity .5s ease, transform .5s ease;
+  }
+  .intro-sub{ font-size:14px; color:#9b6a78; letter-spacing:.03em; margin:0; opacity:0; transition:opacity .5s ease .1s; }
+  .intro-btn{ margin-top:8px; opacity:0; transition:opacity .5s ease .2s; pointer-events:none; }
+  .intro.revealed .intro-name,
+  .intro.revealed .intro-sub,
+  .intro.revealed .intro-btn{ opacity:1; transform:translateY(0); pointer-events:auto; }
+
+  .btn-row{ position:relative; display:flex; flex-direction:column; gap:16px; min-height:170px; }
+  .btn{
+    appearance:none; border:none; border-radius:999px; padding:18px 28px;
+    font-family:'Nunito', sans-serif; font-weight:700; font-size:16px; cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-yes{
+    background:linear-gradient(135deg, var(--rose-mid), var(--rose-deep));
+    color:var(--ivory); box-shadow:0 10px 24px -8px rgba(168,19,74,0.55);
+  }
+  .btn-yes:hover{ transform:translateY(-2px) scale(1.02); }
+  .btn-yes:active{ transform:scale(0.97); }
+  .btn-no{
+    background:var(--ivory); color:var(--plum); border:1px solid rgba(168,19,74,0.15);
+    position:absolute; left:0; top:74px; width:100%;
+    transition:left .28s ease, top .28s ease, transform .18s ease;
+  }
+
+  .progress{ display:flex; gap:6px; justify-content:center; margin-bottom:28px; }
+  .dot{ width:6px; height:6px; border-radius:50%; background:rgba(168,19,74,0.2); transition:background .3s ease, transform .3s ease; }
+  .dot.active{ background:var(--rose-deep); transform:scale(1.3); }
+
+  .ticket{
+    display:none; background:var(--paper); border-radius:20px; padding:26px 22px; text-align:left;
+    box-shadow:0 24px 48px -16px rgba(58,18,32,0.35); position:relative;
+  }
+  .ticket.show{ display:block; animation:pop .5s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pop{ from{ opacity:0; transform:scale(.9) translateY(10px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+  .ticket-top{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .ticket-icon{
+    width:34px; height:34px; border-radius:50%;
+    background:linear-gradient(135deg, var(--rose-mid), var(--rose-deep));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; flex:none;
+  }
+  .ticket-title{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size:20px; color:var(--rose-deep); margin:0; }
+  .ticket-sub{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#9b6a78; margin:2px 0 0; }
+  .divider{ border:none; border-top:1.5px dashed rgba(168,19,74,0.25); margin:16px 0; position:relative; }
+  .divider::before, .divider::after{ content:''; position:absolute; top:-9px; width:18px; height:18px; border-radius:50%; background:var(--blush-1); }
+  .divider::before{ left:-22px; }
+  .divider::after{ right:-22px; }
+  .row{ display:flex; justify-content:space-between; align-items:baseline; margin:10px 0; font-size:14px; }
+  .row .label{ font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#9b6a78; font-weight:700; }
+  .row .value{ font-weight:700; color:var(--plum); text-align:right; }
+  .signoff{ font-family:'Dancing Script', cursive; font-size:22px; color:var(--rose-deep); text-align:center; margin:20px 0 4px; }
+  .replay{ display:block; margin:18px auto 0; background:none; border:none; font-size:13px; text-decoration:underline; color:#9b6a78; cursor:pointer; }
+
+  .admin{
+    display:none; position:fixed; inset:0; z-index:10; background:rgba(58,18,32,0.55);
+    align-items:center; justify-content:center; padding:24px;
+  }
+  .admin.show{ display:flex; }
+  .admin-card{
+    background:var(--paper); border-radius:16px; padding:22px; max-width:320px; width:100%;
+    text-align:left; box-shadow:0 20px 40px rgba(0,0,0,.3);
+  }
+  .admin-card h2{ font-family:'Cormorant Garamond', serif; color:var(--rose-deep); margin:0 0 12px; font-size:20px; }
+  .admin-card p{ font-size:13px; margin:6px 0; color:var(--plum); }
+  .admin-card .k{ color:#9b6a78; }
+  .admin-close{ margin-top:14px; background:var(--rose-deep); color:#fff; border:none; border-radius:999px; padding:10px 18px; font-size:13px; cursor:pointer; }
+
+  @media (prefers-reduced-motion: reduce){
+    .hearts span, .sparkle{ animation:none; display:none; }
+    .btn, .btn-no, .envelope-flap, .envelope-letter, .envelope-seal{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="stage">
+  <div class="progress" id="progress"></div>
+
+  <div id="intro" class="intro">
+    <p class="eyebrow">Sizga maxsus xat bor…</p>
+    <div class="envelope-wrap" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">♥</div>
+      <div class="envelope-body"></div>
+      <div class="envelope-letter">✉ Gavharga</div>
+    </div>
+    <p class="intro-hint" id="introHint">konvertga bosing ✨</p>
+    <h1 class="intro-name">Gavhar</h1>
+    <p class="intro-sub">…uchun kichkina bir taklifnoma tayyorladim</p>
+    <button class="btn btn-yes intro-btn" id="startBtn">Ochib ko'raman 💌</button>
+  </div>
+
+  <div id="quiz" style="display:none;">
+    <p class="eyebrow" id="eyebrow">Bir savolim bor edi…</p>
+    <h1 class="headline" id="headline"></h1>
+    <div class="btn-row">
+      <button class="btn btn-yes" id="yesBtn"></button>
+      <button class="btn btn-no" id="noBtn"></button>
+    </div>
+  </div>
+
+  <div class="ticket" id="ticket">
+    <div class="ticket-top">
+      <div class="ticket-icon">♥</div>
+      <div>
+        <p class="ticket-title">Gavhar <span style="color:var(--gold)">♥</span> Mister X</p>
+        <p class="ticket-sub">Ikki kishilik kechki taklifnoma</p>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="row"><span class="label">Sana</span><span class="value" id="valDate">Bugun kechqurun</span></div>
+    <div class="row"><span class="label">Vaqt</span><span class="value" id="valTime">19:00</span></div>
+    <div class="row"><span class="label">Manzil</span><span class="value" id="valPlace">Sizga aytaman 💌</span></div>
+    <hr class="divider">
+    <p class="signoff">Sizni taklif qilyapti — Mister X</p>
+    <button class="replay" id="replayBtn">yana bir bor ko'rish</button>
+  </div>
+</div>
+
+<div class="admin" id="adminPanel">
+  <div class="admin-card">
+    <h2>Ko'rish tarixi 👀</h2>
+    <p><span class="k">Birinchi ochilgan:</span> <span id="admFirst">—</span></p>
+    <p><span class="k">Oxirgi ochilgan:</span> <span id="admLast">—</span></p>
+    <p><span class="k">Necha marta ochilgan:</span> <span id="admCount">—</span></p>
+    <button class="admin-close" id="admClose">Yopish</button>
+  </div>
+</div>
+
+<script>
+  // ---- Personalize here ----
+  const CONFIG = {
+    to: "Gavhar",
+    from: "Mister X",
+    date: "Bugun kechqurun",
+    time: "19:00",
+    place: "Sizga aytaman 💌",
+    questions: [
+      { eyebrow: "Gavharga bir savolim bor edi…", headline: "Gavhar, bugun kechqurun bandmisiz?",
+        yes: "Yo'q, sizga bo'shman 💕", noDodges: ["Bandman 🙈", "Bilmadim…", "Balki?", "Keyinroq aytaman"] },
+      { eyebrow: "Yaxshi, davom etamiz…", headline: "Gavhar, men bilan vaqt o'tkazishni xohlaysizmi?",
+        yes: "Albatta xohlayman ❤️", noDodges: ["O'ylab ko'raman 🤔", "Hozir band edim", "Keyin ko'ramiz"] },
+      { eyebrow: "Va nihoyat, eng muhimi…", headline: "Mening Gavharim, kechki ovqatga tayyormisiz?",
+        yes: "Ha, albatta tayyorman 🥂", noDodges: ["Uyat bo'ladi 🙈", "Bilmayman-a", "Hali erta"] }
+    ]
+  };
+
+  document.getElementById('valDate').textContent = CONFIG.date;
+  document.getElementById('valTime').textContent = CONFIG.time;
+  document.getElementById('valPlace').textContent = CONFIG.place;
+  document.querySelector('.signoff').textContent = `Sizni taklif qilyapti — ${CONFIG.from}`;
+
+  const progressEl = document.getElementById('progress');
+  progressEl.style.display = 'none';
+  CONFIG.questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    progressEl.appendChild(d);
+  });
+  const dots = [...progressEl.children];
+
+  let step = 0, dodgeIndex = 0;
+  const introEl = document.getElementById('intro');
+  const eyebrowEl = document.getElementById('eyebrow');
+  const headlineEl = document.getElementById('headline');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const quizEl = document.getElementById('quiz');
+  const ticketEl = document.getElementById('ticket');
+  const btnRow = document.querySelector('.btn-row');
+  const envelope = document.getElementById('envelope');
+  const introHint = document.getElementById('introHint');
+
+  function highlightName(text){
+    return text.split(CONFIG.to).join(`<span class="name">${CONFIG.to}</span>`);
+  }
+
+  function renderStep(){
+    const q = CONFIG.questions[step];
+    eyebrowEl.textContent = q.eyebrow;
+    headlineEl.innerHTML = highlightName(q.headline);
+    yesBtn.textContent = q.yes;
+    dodgeIndex = 0;
+    noBtn.textContent = q.noDodges[0];
+    noBtn.style.left = '0px';
+    noBtn.style.top = '74px';
+    dots.forEach((d, i) => d.classList.toggle('active', i === step));
+  }
+
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    introHint.style.opacity = '0';
+    setTimeout(() => introEl.classList.add('revealed'), 350);
+  });
+
+  document.getElementById('startBtn').addEventListener('click', () => {
+    introEl.style.display = 'none';
+    quizEl.style.display = 'block';
+    progressEl.style.display = 'flex';
+    renderStep();
+  });
+
+  function dodge(){
+    const q = CONFIG.questions[step];
+    dodgeIndex = (dodgeIndex + 1) % q.noDodges.length;
+    noBtn.textContent = q.noDodges[dodgeIndex];
+    const rowRect = btnRow.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxLeft = Math.max(0, rowRect.width - btnRect.width);
+    const maxTop = Math.max(74, rowRect.height - btnRect.height);
+    const newLeft = Math.random() * maxLeft;
+    const newTop = 74 + Math.random() * (maxTop - 74);
+    noBtn.style.left = newLeft + 'px';
+    noBtn.style.top = newTop + 'px';
+  }
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, {passive:false});
+
+  yesBtn.addEventListener('click', () => {
+    step++;
+    if (step < CONFIG.questions.length){
+      renderStep();
+    } else {
+      quizEl.style.display = 'none';
+      progressEl.style.display = 'none';
+      ticketEl.classList.add('show');
+      recordOpen();
+    }
+  });
+
+  document.getElementById('replayBtn').addEventListener('click', () => {
+    step = 0;
+    ticketEl.classList.remove('show');
+    introEl.style.display = 'flex';
+    introEl.classList.remove('revealed');
+    envelope.classList.remove('open');
+    introHint.style.opacity = '1';
+    progressEl.style.display = 'none';
+  });
+
+  // ---- "Qachon ochgani" — faqat shu taklifnoma egasi uchun, yashirin panel ----
+  // Ishlashi uchun havola Claude ustida (artifact) ochilgan bo'lishi kerak;
+  // window.storage mavjud bo'lmasa, jim tarzda o'tkazib yuboriladi.
+  async function recordOpen(){
+    if (!window.storage) return;
+    try{
+      const now = new Date().toISOString();
+      let first = now, count = 1;
+      try{
+        const existing = await window.storage.get('gavhar_invite_stats', true);
+        if (existing && existing.value){
+          const parsed = JSON.parse(existing.value);
+          first = parsed.first || now;
+          count = (parsed.count || 0) + 1;
+        }
+      }catch(e){ /* birinchi marta - yozuv topilmaydi, shu bilan boshlanadi */ }
+      await window.storage.set('gavhar_invite_stats', JSON.stringify({ first, last: now, count }), true);
+    }catch(e){ /* jimgina o'tkazib yuboramiz */ }
+  }
+
+  // Admin panel: link oxiriga ?qachon qo'shilsa ko'rinadi (faqat siz uchun)
+  async function maybeShowAdmin(){
+    if (!location.search.includes('qachon')) return;
+    const panel = document.getElementById('adminPanel');
+    if (!window.storage){
+      document.getElementById('admFirst').textContent = 'mavjud emas (link Claude ustida ochilishi kerak)';
+      panel.classList.add('show');
+      return;
+    }
+    try{
+      const res = await window.storage.get('gavhar_invite_stats', true);
+      if (res && res.value){
+        const s = JSON.parse(res.value);
+        document.getElementById('admFirst').textContent = new Date(s.first).toLocaleString('uz-UZ');
+        document.getElementById('admLast').textContent = new Date(s.last).toLocaleString('uz-UZ');
+        document.getElementById('admCount').textContent = s.count;
+      } else {
+        document.getElementById('admFirst').textContent = 'hali ochilmagan';
+      }
+    }catch(e){
+      document.getElementById('admFirst').textContent = 'hali ochilmagan';
+    }
+    panel.classList.add('show');
+  }
+  document.getElementById('admClose').addEventListener('click', () => {
+    document.getElementById('adminPanel').classList.remove('show');
+  });
+  maybeShowAdmin();
+
+  // ambient hearts
+  const heartsWrap = document.getElementById('hearts');
+  const symbols = ['♥','♡','✿','❀'];
+  for (let i = 0; i < 14; i++){
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.fontSize = (12 + Math.random()*16) + 'px';
+    s.style.animationDuration = (10 + Math.random()*10) + 's';
+    s.style.animationDelay = (Math.random()*10) + 's';
+    heartsWrap.appendChild(s);
+  }
+  // ambient sparkles
+  for (let i = 0; i < 10; i++){
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.style.left = Math.random()*100 + '%';
+    sp.style.top = Math.random()*100 + '%';
+    sp.style.animationDelay = (Math.random()*2.6) + 's';
+    heartsWrap.appendChild(sp);
+  }
+</script>
+</body>
+</html>
